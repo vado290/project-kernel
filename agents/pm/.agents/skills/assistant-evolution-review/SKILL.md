@@ -1,14 +1,16 @@
 ---
 name: assistant-evolution-review
-description: Weekly review (the core method of the operate stage, triggered weekly or by /evolve) — check the effect of the last improvements, find problems and their root causes in the run records and change stream, and propose improvements with expected effects and ways to measure them, closing the loop "improve → record → review".
+description: On-demand review (the evolution task method, requested by the user or an explicitly enabled schedule) — check the effect of the last improvements, find problems and their root causes in the run records and change stream, and propose improvements with expected effects and ways to measure them, closing the loop "improve → record → review".
 metadata:
-  template: {name: assistant-evolution-review, version: "2.6.0", sha: "c8708e0a1a2b4a5a", content_sha: "7e5c97058c556a7020ec8189b7ea7f1e893a01b14896bdc6ecb3561481f392cf"}
-  version: "2.6.0"
+  template: {name: assistant-evolution-review, version: "2.8.0", sha: "94f33248ab52da7e", content_sha: "4e4e0b93f9efcf8ec79c472af879d1129143ae60ef2c7866840cf633f196ef50", support_sha: "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+  version: "2.8.0"
   load: {roles: [pm], stages: [evolution]}
   io:
     reads: [digest, change_stream, user_profile, map, charter, skills, template_updates]
     writes: [improvement_proposal]
   changelog:
+    - "2.8.0 2026-11-22 Propose targeted local charter and role revisions when project direction or practice changes."
+    - "2.7.0 2026-11-18 Align bounded operation, evidence and final release boundaries"
     - "2.6.0 2026-11-17 Align model routing and stable-prefix method with actual runtime boundaries"
     - "2.5.0 2026-11-16 Permission-gate portfolio evidence; distinguish CoS advice from project operation and remove legacy background candidate assumptions"
     - "2.4.0 2026-10-23 Written in English, the skills' source language; the proposal is written in the user's language with the effect-review heading the output requirements give (ROUND6, 0.46.0)"
@@ -19,7 +21,7 @@ metadata:
     - "1.1.0 2026-10-16 The review also covers the user profile, the industry brief and subagent use (ROUND3 S2)"
 ---
 
-# Weekly review
+# On-demand review
 
 ## Purpose
 Make the project better the more it is used, with every improvement traceable: what changed last time, why, whether it
@@ -27,7 +29,7 @@ worked — and decide from that what to change now. First judge the gap between 
 then whether the business method, product, data, roles or skills should change — never assume the problem is the wording.
 
 ## Inputs (Kernel has put them in the prompt; no need to look for them)
-- This week's run record: tasks and results, PM turns per stage of each task, changes / rejections / "not sure" on cards,
+- The supplied observation window's run record: tasks and results, PM turns per stage of each task, changes / rejections / "not sure" on cards,
   failures and retries, subagents, job statistics;
 - the change stream: a bounded record of the last 4 weeks, effect reviews not yet done and earlier major changes; respect
   the limits and cut-off notes in the prompt and query specifically when needed;
@@ -97,10 +99,20 @@ leaf through every artifact's history.
 5. **Considered but not proposed**: list them with the reasons, so they are not discussed again next time.
 6. When nothing is worth improving, say so honestly — never propose just to have something to show.
 
+## Local charter and role revisions
+At an existing review, check whether a phase change or completed deliveries affected the project's standing agreements.
+For a confirmed change in purpose, scope or success criteria, propose an edit to the relevant section of
+`knowledge/charter.md`. For a repeatable working agreement, name the section in `agents/pm/role.md` or
+`agents/supervisor/role.md` and cite the deliveries that support it. Give the prior and replacement wording, practical
+impact and acceptance check. Retain other local agreements. An adopted proposal goes through the project's existing
+follow-up and approval flow before the section is edited in place. Permissions come from Kernel grants.
+Keep individual concerns in the project-local profile. On resumption check only assumptions needed for the next
+important decision. Use dated business background when that decision warrants checking its current applicability.
+
 ## Subagents
 Judge cost and benefit by the evolution branch of assistant-subagent-orchestration; no forced delegation by task count.
 Possible splits:
-- **record analysis**: read this week's task ledgers (`runs/<task>/state.md`) and run records → a list of problems with
+- **record analysis**: read the selected window's task ledgers (`runs/<task>/state.md`) and run records → a list of problems with
   evidence;
 - **skill and artifact review**: read the skills, charter and map related to the problems → candidate changes for each
   problem (wording verbatim);
@@ -133,3 +145,8 @@ Use model routing and cache evidence only when available: actual profile/model, 
 attempts. Unknown cost is not zero, and a stable prompt hash is not a provider cache hit. Recommend a scoped model change
 for existing purposes through Supervisor consultation; new capabilities remain product tasks. Never enable scheduled
 reviews only to gather model statistics. Prefer small evidence-based changes and preserve existing task boundaries.
+
+## User-driven review window
+A review is requested by the user or an explicitly enabled schedule, never required every Sunday. State the requested
+window or a justified bounded default; continue relevant unresolved older effects as needed. Default material windows
+are retrieval limits, not promises about the business cycle. Review observations do not automatically authorize fixes.
