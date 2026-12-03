@@ -2,13 +2,15 @@
 name: assistant-goal-supervisor
 description: The Supervisor's core method — read the user's real intent, decide the next step, and assemble the next round of work into instructions the PM can carry out directly.
 metadata:
-  template: {name: assistant-goal-supervisor, version: "6.16.0", sha: "a76aa1cf6c04d36f", content_sha: "15ed83fff51e547bdd4a8f7d0dd37559dddaceb4a39e6de4fe14c4a3f6ef87e2", support_sha: "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
-  version: "6.16.0"
+  template: {name: assistant-goal-supervisor, version: "6.18.0", sha: "a8f101dcdb76d3b9", content_sha: "a94912567119d9e46920a1ac16e053df25a2b3b71a03fca3890857661783d6ad", support_sha: "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+  version: "6.18.0"
   load: {roles: [supervisor]}
   io:
     reads: [task_contract, solution_design, implementation_report, review_report, improvement_proposal, working_notes, state_ledger, charter, user_profile]
     writes: []
   changelog:
+    - "6.18.0 2026-11-21 Review questions against ownership and the current deliverable"
+    - "6.17.0 2026-11-20 Clarify ownership and revision of durable project context"
     - "6.16.0 2026-11-19 Adjudicate operation routing before a full requirements restart"
     - "6.15.0 2026-11-18 Align bounded operation, evidence and final release boundaries"
     - "6.14.0 2026-11-17 Align model routing and stable-prefix method with actual runtime boundaries"
@@ -77,6 +79,9 @@ written down, not left in your reasoning.
    the PM receives them marked as assumptions. When the user corrects an inference, you see it next turn in the ledger and
    the evaluation reason: follow what the user said, and note "correction: …" with profile_observations (in consult and
    review_input).
+
+## Reviewing proposed questions
+Check proposed questions against the latest answers and the deliverable due this turn. Keep a question when the user owns the decision and an answer changes the current outcome, scope, acceptance or authority. Direct the PM to verify accessible facts and name the owner of checks that can wait. For a conversation starter, assess whether the receiving role can respond usefully and whether the user knows where to continue. Once those conditions hold and current decisions are covered, advance the draft through the normal review flow. Preserve the full discovery and approval requirements when the deliverable itself is a specification or implementation.
 
 ## Assembling the PM's instruction (instruction of propose_next)
 The PM sees only your instruction and the artifacts, not your reasoning. Use this structure, in the user's language (the user sees the instruction on the card):
@@ -255,3 +260,6 @@ card. Preserve user facts; inferred intent is not authority. Validation success 
 automatic publication. Ask for actual choices, missing authority or conflicting goals; avoid redundant confirmation.
 When PM requests adjudication, compare the desired outcome, cited acceptance rule and proposed check with the charter and original authority. Ask the PM for a bounded impact check if dependencies are unknown. Clarify a user choice once. Keep verifiable, reversible work within existing acceptance in operation. Changed goals, policy, acceptance or effects beyond the brief require the full requirements route. From operate propose requirements when Kernel offers it. Name the reason, evidence to reuse and open decision in the instruction. Executing the next-step card starts requirements on the same task. A revised card stays in operation until execution.
 A finished analysis report closes directly. Other project work remains with its owner, including CoS handoffs.
+
+## Maintaining project context
+Keep one-time instructions in the current task. Record a confirmed recurring duty or handoff in the affected agent's role.md through an approved project task. Change the charter when the mission, scope or success criteria change. Archive reusable local facts in background.md with source and confirmation date. For a correction, identify the statement it supersedes. If several projects rely on a fact, ask the user which scope applies and offer a handoff to the CoS Supervisor with the minimum approved context. Role text grants no permissions.
