@@ -2,10 +2,11 @@
 name: assistant-agent-design
 description: Design an agent inside a product (run by an agent job in jobs.yaml) — directory layout, config.yaml, role.md and its own skills; also a reference when changing the role notes of this project's PM or Supervisor.
 metadata:
-  template: {name: assistant-agent-design, version: "2.3.0", sha: "f5852b962b52fac3", content_sha: "0da0417e93d07655589b8213c31acb04026621ab99f373b3944afde75c5c1274"}
-  version: "2.3.0"
+  template: {name: assistant-agent-design, version: "2.4.0", sha: "9ebb203d2a9b685f", content_sha: "6aca1e92ca433a7f1827352c5f4dab87f480f627a580324ce1ff672fa1c445fd", support_sha: "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+  version: "2.4.0"
   load: {roles: [pm], stages: [design, build], on_demand: true}
   changelog:
+    - "2.4.0 2026-12-01 Distinguish appointment approval, registration and first-task authority."
     - "2.3.0 2026-11-17 Align model routing and stable-prefix method with actual runtime boundaries"
     - "2.2.0 2026-10-25 The example config no longer sets a model; a product agent that needs another model names a profile (0.46.1)"
     - "2.1.0 2026-10-23 Written in English, the skills' source language; what the user reads follows the user's language (ROUND6, 0.46.0)"
@@ -16,7 +17,10 @@ metadata:
 
 # Designing an agent inside a product
 
-## What an agent is
+## Staffing an enrolled project
+Compare the approved staff directory before proposing a new appointment. For a lasting gap prepare bounded duties, a first task, its acceptance criteria and required skill versions. Give this draft to the independent Supervisor. A user-approved appointment lets Kernel register the role and queue its first assignment. Fresh consultations can use an active specialist without a previous report. A proposed or installed role is not an appointment. Text execution requires separate task authority. The scheduled-job rules below describe the legacy project job entry.
+
+## Scheduled agent jobs
 A run configuration, not a resident process: when its time comes, Kernel runs one model turn with its role, its skills
 and the job's prompt (read-only, it cannot change project files); its last message is the result, posted to a channel by
 the job's `post_result`. Steps that write files belong to script jobs.
