@@ -2,10 +2,11 @@
 name: assistant-user-questions
 description: Design and arrange questions for the user (multi-question cards) — when to ask, what to ask and how, so the user answers quickly and accurately; both the PM's questions and the Supervisor's relaying follow it.
 metadata:
-  template: {name: assistant-user-questions, version: "1.2.0", sha: "32ee4dfa19b9d1c0", content_sha: "1f1769efb01ae05e3673d51be290b55da15673e32c40734ce714b56da5812c5b"}
-  version: "1.2.0"
+  template: {name: assistant-user-questions, version: "1.3.0", sha: "684db5d9e1908c7f", content_sha: "1402ace4cb03bf3a5015bb18f42193571765cbafd5a42920f8c27fbacdf1fbc4", support_sha: "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+  version: "1.3.0"
   load: {roles: [pm, supervisor]}
   changelog:
+    - "1.3.0 2026-12-03 Carry forward explicit corrections and check whether earlier answers still apply"
     - "1.2.0 2026-11-05 Ask only what is needed now and minimise user-supplied material"
     - "1.1.0 2026-10-23 Written in English, the skills' source language; questions are written in the user's language (ROUND6, 0.46.0)"
     - "1.0.0 2026-10-16 First version: users often cannot say clearly what they need, so the quality of the questions decides how well requirements are collected"
@@ -23,7 +24,8 @@ the user seconds to answer, and the answer can be used directly.
 - Combine independent questions needed for the next decision in one round; do not fill a quota. Ask none when the
   information suffices, or one when only one decision is missing. Follow the user's collaboration preferences; do not
   ask dependent questions before their prerequisites are settled.
-- When the user's answers contradict each other, you must clarify — never pick one yourself.
+- Before submitting a question, check the latest user answer and whether it applies to this target and environment.
+  Carry forward an explicit correction. Ask which answer applies when a material conflict remains unresolved.
 
 Before requesting material, distinguish decisions or access only the user can provide from facts you can obtain within
 the current grants. Check relevant available tools and existing evidence first; a failed access route is not proof that
@@ -49,8 +51,8 @@ answers may make later questions moot, so do not ask locating questions and deta
 round.
 
 ## Handling contradictions
-Put the two statements side by side and ask which one holds, for example: "You first said the daily report is for the
-team, later that it is only for you. Which holds? (options: the team / only me / both)". Record the user's decision in
+For an unresolved conflict, put the two statements side by side and ask which one holds. For example: "You first said the
+daily report is for the team, later that it is only for you. Which holds? (options: the team / only me / both)". Record the user's decision in
 the requirements document under resolved contradictions.
 
 ## When the Supervisor relays the PM's questions
